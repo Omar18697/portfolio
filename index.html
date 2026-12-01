@@ -17,7 +17,7 @@ window.instinctFile = { initialRoute: (location.hash.slice(1) || '/'), route: fu
 delete window.instinctFile.matchMedia;
 </script>
 <script>
-(function(){var n=5,i=0,src='';function next(){if(i>=n){var s=document.createElement('script');s.textContent=src;document.body.appendChild(s);return;}fetch('js'+i+'.txt').then(function(r){return r.text();}).then(function(t){src+=t;i++;next();});}next();})();
+(function(){var n=5,i=0,src='';function next(){if(i>=n){var s=document.createElement('script');s.textContent=src;document.body.appendChild(s);return;}fetch('js'+i+'.txt').then(function(r){return r.text();}).then(function(t){src+=t.replace(/\n$/,'');i++;next();});}next();})();
 </script>
 </body>
 </html>
